@@ -9,6 +9,14 @@ int comps;
 short used[mxn];
 bool its_out[mxn];
 
+/**
+ * @brief Performs a forward breadth-first search (BFS) on the graph.
+ *
+ * This function traverses the graph starting from vertex `v`, marking all reachable
+ * nodes in the `used` array.
+ *
+ * @param v The starting vertex for the BFS.
+ */
 void bfs(int v)
 {
     queue<int> q;
@@ -29,6 +37,14 @@ void bfs(int v)
     }
 }
 
+/**
+ * @brief Performs a backward breadth-first search (BFS) on the graph.
+ *
+ * This function traverses the graph using the reversed edges (stored in `bg`),
+ * starting from vertex `v`. It marks all nodes that can reach `v`.
+ *
+ * @param v The starting vertex for the backward BFS.
+ */
 void sfb(int v)
 {
     queue<int> q;
@@ -49,12 +65,27 @@ void sfb(int v)
     }
 }
 
+/**
+ * @brief Prints the `used` array to standard output.
+ *
+ * This is a helper function for debugging, which prints the contents of the `used`
+ * array.
+ */
 void show_used(){
     for(int i=0; i<n; i++)
         cout << used[i];
     cout << endl;
 }
 
+/**
+ * @brief The main function.
+ *
+ * Reads a directed graph from standard input, then finds the strongly connected
+ * components using a forward and backward BFS approach (Kosaraju's algorithm).
+ * It writes performance data to a file.
+ *
+ * @return 0 on successful execution.
+ */
 int main()
 {
     cin >> n >> m;

@@ -7,6 +7,15 @@ vector<int> adj[mxn];
 set<int> nodes;
 int moalefe_cnt;
 
+/**
+ * @brief Performs a breadth-first search (BFS) on the graph starting from a given vertex.
+ *
+ * This function explores the graph in a breadth-first manner, marking visited nodes
+ * and printing them to standard output. It is used to find and display the connected
+ * components of the graph.
+ *
+ * @param v The starting vertex for the BFS traversal.
+ */
 void bfs(int v)
 {
     cout << moalefe_cnt << ": ";
@@ -29,6 +38,14 @@ void bfs(int v)
     }
 }
 
+/**
+ * @brief The main function.
+ *
+ * Reads the graph from standard input, finds the connected components using BFS,
+ * and prints them to standard output.
+ *
+ * @return 0 on successful execution.
+ */
 int main()
 {
     int n, m;
