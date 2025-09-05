@@ -9,12 +9,27 @@ int n, m, loc, cnt;
 int index[mxn], lowlink[mxn];
 int component[mxn];
 
+/**
+ * @brief Writes the component number of each vertex to a file.
+ *
+ * This function creates a file "third/color.txt" and writes the component number
+ * for each vertex. This is used for visualization.
+ */
 void colorful(){
     ofstream color_out("third/color.txt", ios::out | ios::trunc);
     for(int i=0; i<n; i++)
         color_out << component[i] << endl;
 }
 
+/**
+ * @brief Performs a depth-first search (DFS) to find strongly connected components.
+ *
+ * This is the core of Tarjan's algorithm. It performs a DFS from a given vertex,
+ * maintaining discovery times and low-link values to identify strongly connected
+ * components.
+ *
+ * @param v The vertex to start the DFS from.
+ */
 void dfs(int v)
 {
     loc++;
@@ -48,6 +63,13 @@ void dfs(int v)
     }
 }
 
+/**
+ * @brief Implements Tarjan's algorithm to find strongly connected components.
+ *
+ * This function initializes the necessary data structures and then iterates through
+ * all vertices, calling `dfs` on any unvisited vertex to find the strongly connected
+ * components of the graph.
+ */
 void tarjan()
 {
     loc = 0;
@@ -61,6 +83,15 @@ void tarjan()
             dfs(i);
 }
 
+/**
+ * @brief The main function.
+ *
+ * Reads a directed graph from standard input, then finds the strongly connected
+ * components using Tarjan's algorithm. It writes data for visualization and
+ * performance measurement to files in the `third/` directory.
+ *
+ * @return 0 on successful execution.
+ */
 int main()
 {
     ofstream vertex_edge("third/n+m.txt", ios::app);

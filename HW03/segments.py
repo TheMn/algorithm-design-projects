@@ -14,6 +14,15 @@ for _ in range(n):
 
 
 def calculate(i, j):
+    """Calculates the sum of squared errors for a linear regression.
+
+    Args:
+        i: The starting index of the points to consider.
+        j: The ending index of the points to consider.
+
+    Returns:
+        The sum of squared errors for the best-fit line through the points.
+    """
     sum_xy = 0
     sum_x = 0
     sum_y = 0
@@ -45,6 +54,14 @@ for i in range(n + 1):
 
 # ----------------------------- phase 1 (slide) -----------------------------
 def opt(j):
+    """Recursively finds the optimal cost for segmenting the first j points.
+
+    Args:
+        j: The number of points to segment.
+
+    Returns:
+        The minimum cost for segmenting the first j points.
+    """
     if j == 0:
         return 0
     mini = int(sys.maxsize)

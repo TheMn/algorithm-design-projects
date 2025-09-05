@@ -3,6 +3,17 @@ matrix = [[0 for i in range(const)] for j in range(const)]
 
 
 def top_down(W, wt, val, n):
+    """Solves the knapsack problem using a top-down recursive approach with memoization.
+
+    Args:
+        W: The maximum weight capacity of the knapsack.
+        wt: A list of weights of the items.
+        val: A list of values of the items.
+        n: The number of items.
+
+    Returns:
+        The maximum value that can be put in a knapsack of capacity W.
+    """
     n -= 1
     take, no_take = 0, 0
     if not (matrix[n][W] == 0):
@@ -22,6 +33,17 @@ def top_down(W, wt, val, n):
 
 
 def bottom_up(W, wt, val, n):
+    """Solves the knapsack problem using a bottom-up dynamic programming approach.
+
+    Args:
+        W: The maximum weight capacity of the knapsack.
+        wt: A list of weights of the items.
+        val: A list of values of the items.
+        n: The number of items.
+
+    Returns:
+        The maximum value that can be put in a knapsack of capacity W.
+    """
     K = [[0 for _ in range(W + 1)] for _ in range(n + 1)]
     for i in range(n + 1):
         for w in range(W + 1):
